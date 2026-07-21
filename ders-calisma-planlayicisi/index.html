@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ders görevlerini planlamak, filtrelemek ve ilerlemeyi takip etmek için modern çalışma planlayıcısı.">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Odak | Ders Çalışma Planlayıcısı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="topbar-inner container">
+      <a class="brand" href="#" aria-label="Odak ana sayfa">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>
+          <strong>Odak</strong>
+          <small>Çalışma Planlayıcısı</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <p class="today" id="today-text"></p>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Koyu temaya geç" title="Temayı değiştir">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page" id="main-content">
+    <section class="welcome" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Çalışma panelin</p>
+        <h1 id="page-title">Bugün neye <span>odaklanıyoruz?</span></h1>
+        <p>Görevlerini planla, ilerlemeni gör ve çalışma düzenini adım adım oluştur.</p>
+      </div>
+      <button class="primary-button mobile-add" id="mobile-add-button" type="button">
+        <span aria-hidden="true">＋</span> Yeni görev
+      </button>
+    </section>
+
+    <section class="stats-grid" aria-label="Çalışma istatistikleri">
+      <article class="stat-card">
+        <div class="stat-icon stat-icon-purple" aria-hidden="true">▦</div>
+        <div><span>Toplam görev</span><strong id="total-count">0</strong></div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon stat-icon-orange" aria-hidden="true">◷</div>
+        <div><span>Bekleyen</span><strong id="pending-count">0</strong></div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon stat-icon-green" aria-hidden="true">✓</div>
+        <div><span>Tamamlanan</span><strong id="completed-count">0</strong></div>
+      </article>
+      <article class="stat-card progress-card">
+        <div class="progress-ring" id="progress-ring" style="--progress: 0deg">
+          <span id="progress-value">0%</span>
+        </div>
+        <div><span>Genel ilerleme</span><strong id="progress-label">Başlayalım!</strong></div>
+      </article>
+    </section>
+
+    <div class="workspace">
+      <aside class="planner-panel" id="planner-panel" aria-labelledby="form-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Plan oluştur</p>
+            <h2 id="form-title">Yeni görev ekle</h2>
+          </div>
+          <button class="close-panel" id="close-panel" type="button" aria-label="Formu kapat">×</button>
+        </div>
+
+        <form id="task-form">
+          <input id="task-id" type="hidden">
+
+          <label for="task-title">Görev başlığı</label>
+          <input id="task-title" name="title" type="text" maxlength="80" placeholder="Örn. Fonksiyonlar konu tekrarı" required>
+
+          <div class="form-row">
+            <div>
+              <label for="task-subject">Ders</label>
+              <input id="task-subject" name="subject" type="text" maxlength="35" list="subject-suggestions" placeholder="Matematik" required>
+              <datalist id="subject-suggestions">
+                <option value="Matematik"></option>
+                <option value="Türkçe"></option>
+                <option value="Fizik"></option>
+                <option value="Kimya"></option>
+                <option value="Biyoloji"></option>
+                <option value="Tarih"></option>
+                <option value="Coğrafya"></option>
+                <option value="İngilizce"></option>
+                <option value="Yazılım"></option>
+              </datalist>
+            </div>
+            <div>
+              <label for="task-date">Son tarih</label>
+              <input id="task-date" name="date" type="date" required>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Öncelik</legend>
+            <div class="priority-options">
+              <label class="priority-choice low-choice">
+                <input type="radio" name="priority" value="low">
+                <span>Düşük</span>
+              </label>
+              <label class="priority-choice medium-choice">
+                <input type="radio" name="priority" value="medium" checked>
+                <span>Orta</span>
+              </label>
+              <label class="priority-choice high-choice">
+                <input type="radio" name="priority" value="high">
+                <span>Yüksek</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <label for="task-notes">Kısa not <span>(isteğe bağlı)</span></label>
+          <textarea id="task-notes" name="notes" rows="3" maxlength="180" placeholder="Çalışırken dikkat edeceğin noktalar..."></textarea>
+
+          <div class="form-actions">
+            <button class="secondary-button hidden" id="cancel-edit" type="button">Vazgeç</button>
+            <button class="primary-button submit-button" type="submit">
+              <span aria-hidden="true">＋</span><span id="submit-text">Görevi ekle</span>
+            </button>
+          </div>
+        </form>
+      </aside>
+
+      <section class="tasks-panel" aria-labelledby="tasks-title">
+        <div class="tasks-header">
+          <div>
+            <p class="eyebrow">Görev listesi</p>
+            <h2 id="tasks-title">Çalışma planım</h2>
+          </div>
+          <button class="text-button" id="clear-completed" type="button">Tamamlananları temizle</button>
+        </div>
+
+        <div class="filters" aria-label="Görev filtreleri">
+          <label class="search-box" for="search-input">
+            <span aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Görev veya ders ara...">
+          </label>
+          <select id="status-filter" aria-label="Duruma göre filtrele">
+            <option value="all">Tüm durumlar</option>
+            <option value="pending">Bekleyenler</option>
+            <option value="completed">Tamamlananlar</option>
+            <option value="overdue">Gecikenler</option>
+          </select>
+          <select id="subject-filter" aria-label="Derse göre filtrele">
+            <option value="all">Tüm dersler</option>
+          </select>
+          <select id="sort-select" aria-label="Görevleri sırala">
+            <option value="date-asc">En yakın tarih</option>
+            <option value="priority">Öncelik</option>
+            <option value="newest">En yeni eklenen</option>
+          </select>
+        </div>
+
+        <div class="active-filter-row">
+          <span id="result-count">0 görev gösteriliyor</span>
+          <button class="text-button hidden" id="reset-filters" type="button">Filtreleri sıfırla</button>
+        </div>
+
+        <div class="task-list" id="task-list" aria-live="polite"></div>
+
+        <div class="empty-state hidden" id="empty-state">
+          <div class="empty-illustration" aria-hidden="true">✓</div>
+          <h3 id="empty-title">Henüz görev yok</h3>
+          <p id="empty-description">İlk çalışma görevini ekleyerek planını oluşturmaya başla.</p>
+          <button class="primary-button" id="empty-add-button" type="button">İlk görevi ekle</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="panel-overlay" id="panel-overlay"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer container">
+    <p>Odak · Ders Çalışma Planlayıcısı</p>
+    <p>Verilerin yalnızca bu tarayıcıda saklanır.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
